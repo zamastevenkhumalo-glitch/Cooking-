@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>About Brilliant Mbethe | Cooking with Brilliant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --hot-pink: #E91E63;
+            --light-pink: #FCE4EC;
+            --deep-pink: #C2185B;
+            --gold: #D4AF37;
+            --red: #D32F2F;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --gray: #666666;
+            --font-main: 'Lato', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-logo: 'Great Vibes', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--light-pink);
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding-bottom: 40px;
+        }
+
+        /* --- TOP NAVIGATION --- */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        .back-btn {
+            background-color: var(--hot-pink);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .back-btn:active {
+            opacity: 0.8;
+        }
+
+        /* --- HERO SUMMARY BLOCK --- */
+        .hero-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-pink) 100%);
+        }
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--hot-pink);
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.2);
+        }
+        .hero-title {
+            font-family: var(--font-serif);
+            color: var(--deep-pink);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .hero-subtitle {
+            font-family: var(--font-logo);
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .hero-summary {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        /* --- CONTENT BLOCKS --- */
+        .content-block {
+            padding: 30px 20px;
+            border-bottom: 8px solid var(--light-pink); /* Divider */
+        }
+        
+        /* Alternating Backgrounds for visual distinction */
+        .content-block:nth-child(even) {
+            background-color: #FFF5F8;
+        }
+
+        .block-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .block-title {
+            font-family: var(--font-serif);
+            color: var(--hot-pink);
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .block-title i {
+            font-size: 20px;
+            color: var(--gold);
+        }
+
+        .block-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .block-text strong {
+            color: var(--black);
+        }
+
+        /* Quote Style for SLAY & Sowu'dlile */
+        .quote-box {
+            background-color: var(--white);
+            border-left: 5px solid var(--hot-pink);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--deep-pink);
+            line-height: 1.6;
+        }
+
+        /* Highlights List */
+        .highlight-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .highlight-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--black);
+        }
+        .highlight-list li::before {
+            content: '\f00c'; /* FontAwesome checkmark */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--hot-pink);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Call to Action Button */
+        .cta-btn {
+            display: block;
+            background-color: var(--hot-pink);
+            color: var(--white);
+            text-align: center;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+        .cta-btn i {
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--gray);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .book-highlight {
+            background: var(--black);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .book-highlight h4 {
+            color: var(--gold);
+            font-family: var(--font-serif);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .book-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--hot-pink);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- BACK BUTTON -->
+    <div class="top-nav">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <!-- BLOCK 1: SUMMARY & PROFILE -->
+    <div class="hero-section">
+        <!-- Using Mbethe1.jpg as her main profile pic, change to brilliant1.jpg if you prefer -->
+        <img src="Mbethe1.jpg" alt="Chef Brilliant" class="profile-pic" onerror="this.src='https://via.placeholder.com/150/E91E63/FFFFFF?text=Brilliant'">
+        <h1 class="hero-title">Brilliant Mbethe</h1>
+        <div class="hero-subtitle">The Slay Chef</div>
+        <p class="hero-summary">
+            Born and raised in Emalahleni (Lynville), 33-year-old Brilliant Mbethe is a self-taught culinary artist who turned a painful setback into a powerful comeback. After closing her first café in 2016, she spent 8 years away from the kitchen, only to return with a divine purpose and a mission to elevate ordinary food into an extraordinary experience. Today, she is the proud founder of <strong>Cooking With Brilliant</strong> and the author of the cookbook <em>SOWU'DLILE NA?</em>.
+        </p>
+    </div>
+
+    <!-- BLOCK 2: THE JOURNEY & RESILIENCE -->
+    <div class="content-block">
+        <img src="brilliant2.jpg" alt="Chef Brilliant Journey" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=The+Journey'">
+        <h2 class="block-title"><i class="fas fa-road"></i> The Journey: From Pain to Purpose</h2>
+        <p class="block-text">
+            Brilliant's path hasn't been linear. She matriculated in 2014 and studied Business Management, later opening <strong>Vhutali Café</strong> in CBD Witbank in 2016. When the café closed, she made the incredibly hard decision to step away from cooking for 8 years. 
+        </p>
+        <p class="block-text">
+            During this difficult time, she survived financially by selling perfumes, eventually opening her own perfume shop (Inkazimulo Scents). But God had other plans. "God literally spoke to me about my purpose," she says. She returned to the kitchen, this time walking the journey with God directing her steps, and established <strong>Cooking With Brilliant</strong>.
+        </p>
+        <div class="quote-box">
+            "Have the audacity to DREAM then START. Start over and over and over again till you get it right. It’s possible, it’s doable, age is nothing."
+        </div>
+    </div>
+
+    <!-- BLOCK 3: WHAT SLAY MEANS -->
+    <div class="content-block">
+        <img src="brilliant3.jpg" alt="The Slay Chef Meaning" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=The+Slay+Chef'">
+        <h2 class="block-title"><i class="fas fa-crown"></i> Why "The Slay Chef"?</h2>
+        <p class="block-text">
+            The title goes far beyond a catchy nickname. For Brilliant, calling herself the "Slay Chef" represents the heart behind the brand.
+        </p>
+        <p class="block-text">
+            "I take ordinary food and make it unique. I add my personality into it," she explains. It is about taking something ordinary and making it extraordinary through creativity, flavour, presentation, and love. Every dish tells a story, and every experience is an opportunity to give clients something special and unique.
+        </p>
+    </div>
+
+    <!-- BLOCK 4: THE BOOK (SOWU'DLILE NA?) -->
+    <div class="content-block">
+        <img src="brilliant4.jpg" alt="Sowu'dlile Na Cookbook" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=The+Cookbook'">
+        <h2 class="block-title"><i class="fas fa-book-open"></i> SOWU'DLILE NA?</h2>
+        <p class="block-text">
+            Meaning <strong>"Have you eaten?"</strong>, this cookbook is a profound expression of love, care, and Ubuntu. "In our African homes, food is one of the ways we show people that they matter. It's how families gather, how stories are shared, and how strangers become family," she says.
+        </p>
+        <p class="block-text">
+            The book features <strong>37 recipes</strong>, entirely developed by Brilliant herself. She did the photography, design, and publishing all on her own.
+        </p>
+        
+        <div class="book-highlight">
+            <h4>Signature Recipes Inside</h4>
+            <ul class="highlight-list" style="text-align: left; color: white; display: inline-block; margin: 0 auto;">
+                <li style="color: white;">Oxtail Potjie Pot</li>
+                <li style="color: white;">Seafood Boil</li>
+                <li style="color: white;">Creamy Mussels</li>
+                <li style="color: white;">Lamb Curry</li>
+            </ul>
+            <div class="book-price">R350.00</div>
+            <a href="https://wa.me/27764330405?text=Hi%20Chef%20Brilliant,%20I%20would%20like%20to%20order%20the%20SOWU'DLILE%20NA%20cookbook" class="cta-btn" style="background: var(--white); color: var(--black); margin-top: 10px; padding: 12px;"><i class="fab fa-whatsapp" style="color: var(--hot-pink);"></i> Order via WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- BLOCK 5: HER FAVOURITE DISH -->
+    <div class="content-block">
+        <img src="brilliant5.jpg" alt="Chicken Breyani" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=Signature+Dish'">
+        <h2 class="block-title"><i class="fas fa-drumstick-bite"></i> "This is ME": Her Favourite Dish</h2>
+        <p class="block-text">
+            If you ask Brilliant what dish represents her soul, she won't hesitate: <strong>Chicken Breyani</strong>.
+        </p>
+        <p class="block-text">
+            "Honestly, I love Chicken Breyani. I love making it, I love the flavours. I just like making it even on any random day," she shares. It is a dish where her passion for rich, layered flavours and her "Slay" touch come together perfectly.
+        </p>
+    </div>
+
+    <!-- BLOCK 6: A TASTE OF SUCCESS -->
+    <div class="content-block">
+        <img src="brilliant6.jpg" alt="Catering Success" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=Catering+Success'">
+        <h2 class="block-title"><i class="fas fa-star"></i> Trusted by the Best</h2>
+        <p class="block-text">
+            Cooking With Brilliant caters for a wide range of functions, including weddings, corporate events, parties, year-ends, and even funerals. Operating from her dedicated kitchen, she also travels to clients' venues.
+        </p>
+        <p class="block-text">
+            Her exceptional food has caught the attention of prominent figures. She recently cooked for a major event in Pretoria for <strong>Lebohang Dhludhlu from Nkanyezi Chicken</strong>, and has worked with major brands like <strong>MK</strong>.
+        </p>
+        <p class="block-text">
+            Some of the standout dishes she has served at these events include her rich Lamb Curry with mash potatoes, creamy Seafood Pasta, spicy Chicken Livers, and her exquisite Tiramisu dessert.
+        </p>
+    </div>
+
+    <!-- BLOCK 7: WHAT'S NEXT -->
+    <div class="content-block">
+        <img src="brilliant7.jpg" alt="Future Dreams" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=The+Future'">
+        <h2 class="block-title"><i class="fas fa-magic"></i> What is Next for The Slay Chef?</h2>
+        <p class="block-text">
+            Brilliant is currently studying towards her Diploma in Professional Chef to further sharpen her skills. But her biggest dream? A physical space.
+        </p>
+        <p class="block-text">
+            "What’s next is definitely a place where people can share a meal at my space, so yes, maybe a restaurant," she smiles. It will be a space where the warmth of "Sowu'dlile na?" is felt by everyone who walks through the door.
+        </p>
+    </div>
+
+    <!-- BLOCK 8: ADVICE TO YOUNG GIRLS -->
+    <div class="content-block">
+        <img src="brilliant8.jpg" alt="Inspiring the Youth" class="block-image" onerror="this.src='https://via.placeholder.com/480x220/FCE4EC/E91E63?text=Words+of+Wisdom'">
+        <h2 class="block-title"><i class="fas fa-heart"></i> A Message to Young Dreamers</h2>
+        <p class="block-text">
+            To the young girls in Mpumalanga who want to cook or start a business, Brilliant has a powerful message rooted in her own journey:
+        </p>
+        <div class="quote-box" style="font-size: 16px; background-color: var(--light-pink);">
+            "Don’t limit God. Start with nothing and create something beautiful. Have the audacity to dream and chase your dreams. So what if you dream again and put it into action and it works? What if you decide it all works out? Have the audacity to DREAM then START."
+        </div>
+        
+        <a href="https://wa.me/27764330405?text=Hi%20Chef%20Brilliant,%20I%20would%20like%20to%20book%20you%20for%20a%20catering%20service" class="cta-btn"><i class="fab fa-whatsapp"></i> Book Chef Brilliant</a>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Cooking with Brilliant
+    </div>
+
+</div>
+
+</body>
+</html>
