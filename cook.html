@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cooking with Brilliant | The Slay Chef</title>
+    
+    <!-- Google Fonts for the Logo and Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --hot-pink: #E91E63;
+            --light-pink: #FCE4EC;
+            --deep-pink: #C2185B;
+            --gold: #D4AF37;
+            --red: #D32F2F;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --gray: #757575;
+            --font-main: 'Lato', sans-serif;
+            --font-logo: 'Great Vibes', cursive;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--light-pink);
+            color: var(--black);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* App Container - Limits width on desktop to look like a phone app */
+        #app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- SCREEN NAVIGATION LOGIC --- */
+        .screen {
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+            min-height: 100vh;
+            animation: fadeIn 0.3s ease;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADERS & BACK BUTTONS --- */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--black);
+            cursor: pointer;
+            padding: 10px 15px 10px 0;
+        }
+        .page-title {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            color: var(--deep-pink);
+            font-weight: 700;
+        }
+
+        /* --- LANDING PAGE --- */
+        .logo-container {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .logo-top {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: -10px;
+        }
+        .logo-main {
+            font-family: var(--font-logo);
+            color: var(--hot-pink);
+            font-size: 55px;
+            line-height: 1;
+        }
+        .logo-main .big-b {
+            font-size: 75px;
+            position: relative;
+            display: inline-block;
+            margin-right: -5px;
+            z-index: 1;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .social-row a {
+            color: var(--hot-pink);
+            font-size: 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            object-position: top;
+            margin-bottom: 15px;
+        }
+        .slay-title {
+            font-family: var(--font-serif);
+            color: var(--red);
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Big Menu Button */
+        .big-menu-btn {
+            background-color: var(--hot-pink);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(233, 30, 99, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s;
+        }
+        .big-menu-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Icons Row */
+        .icon-menu-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+        .icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--black);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            width: 22%;
+        }
+        .icon-circle {
+            background-color: var(--light-pink);
+            color: var(--hot-pink);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            margin-bottom: 8px;
+            border: 2px solid var(--hot-pink);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px 0 10px;
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* --- MENU PAGE --- */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .menu-item {
+            background-color: var(--light-pink);
+            border: 2px solid var(--hot-pink);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--deep-pink);
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+        }
+        .menu-item:active {
+            background-color: var(--hot-pink);
+            color: var(--white);
+        }
+
+        /* --- APP CARDS (Book a Chef) --- */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .app-card {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .app-card:active, .app-card.selected {
+            border-color: var(--hot-pink);
+            background-color: var(--light-pink);
+            transform: scale(0.98);
+        }
+        .card-icon {
+            font-size: 24px;
+            color: var(--hot-pink);
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        .card-text {
+            flex: 1;
+        }
+        .card-title {
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--black);
+            margin-bottom: 3px;
+        }
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.2;
+        }
+
+        /* --- TABLES & PRICING --- */
+        .table-card {
+            border: 2px solid var(--hot-pink);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: var(--white);
+        }
+        .table-card h3 {
+            color: var(--deep-pink);
+            font-family: var(--font-serif);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .table-card p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        .guest-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .guest-pill {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            background: var(--white);
+        }
+        .guest-pill.selected {
+            background: var(--hot-pink);
+            color: var(--white);
+            border-color: var(--hot-pink);
+            font-weight: bold;
+        }
+        .price-display {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--red);
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background-color: var(--hot-pink);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+        .btn-primary:disabled {
+            background-color: #ccc;
+        }
+
+        /* --- FORMS --- */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--black);
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: var(--font-main);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--hot-pink);
+        }
+        
+        /* Radio Cards */
+        .radio-card {
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            background: var(--white);
+        }
+        .radio-card.selected {
+            border-color: var(--hot-pink);
+            background: var(--light-pink);
+        }
+        .radio-card .dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .radio-card.selected .dot {
+            border-color: var(--hot-pink);
+        }
+        .radio-card.selected .dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--hot-pink);
+            border-radius: 50%;
+        }
+
+        /* --- ORDER FOOD CART --- */
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .food-info h4 {
+            margin-bottom: 5px;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .qty-btn {
+            background: var(--hot-pink);
+            color: var(--white);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-total {
+            background: var(--black);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Confirmation Screen */
+        .success-screen {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        .success-icon {
+            font-size: 80px;
+            color: var(--hot-pink);
+            margin-bottom: 20px;
+        }
+        
+        /* Utility */
+        .mt-3 { margin-top: 15px; }
+        .mb-3 { margin-bottom: 15px; }
+        .text-center { text-align: center; }
+        .note { font-size: 12px; color: var(--gray); margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- ================= 1. LANDING SCREEN ================= -->
+    <div id="screen-home" class="screen active">
+        <!-- LOGO (CSS Based on your description) -->
+        <div class="logo-container">
+            <div class="logo-top">COOKING WITH</div>
+            <div class="logo-main"><span class="big-b">B</span>rilliant</div>
+        </div>
+
+        <!-- SOCIAL ICONS -->
+        <div class="social-row">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+
+        <!-- HERO IMAGE -->
+        <img src="Mbethe1.jpg" alt="Chef Brilliant Mbethe" class="hero-image" onerror="this.src='https://via.placeholder.com/480x350/FCE4EC/E91E63?text=Chef+Brilliant+Mbethe'">
+        <div class="slay-title">The Slay Chef</div>
+
+        <!-- BIG MENU BUTTON -->
+        <button class="big-menu-btn" onclick="navigate('screen-menu')">
+            <i class="fas fa-bars"></i> MENU
+        </button>
+
+        <!-- BOTTOM ICONS -->
+        <div class="icon-menu-row">
+            <!-- WhatsApp (Replace 27764330405 with her actual country code + number) -->
+            <a href="https://wa.me/27764330405" class="icon-btn">
+                <div class="icon-circle"><i class="fab fa-whatsapp"></i></div>
+                WhatsApp
+            </a>
+            <!-- Phone Call -->
+            <a href="tel:0764330405" class="icon-btn">
+                <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                Call
+            </a>
+            <!-- Email -->
+            <a href="mailto:catering@cookingwithbrilliant.co.za?cc=info@cookingwithbrilliant.co.za" class="icon-btn">
+                <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                Email
+            </a>
+            <!-- Contact Form Link -->
+            <button onclick="navigate('screen-contact')" class="icon-btn">
+                <div class="icon-circle"><i class="fas fa-comment-dots"></i></div>
+                Write Us
+            </button>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Cooking with Brilliant
+        </div>
+    </div>
+
+ <div id="screen-menu" class="screen" style="padding-bottom: 0;">
+    <div class="top-nav">
+        <button class="back-btn" onclick="navigate('screen-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title">Main Menu</div>
+    </div>
+
+    <div class="menu-list" style="margin-top: 20px;">
+        <div class="menu-item" onclick="navigate('screen-book-chef')">Book a Chef</div>
+        <a href="brilliant.html" class="menu-item">About Brilliant Mbethe</a>
+        <div class="menu-item" onclick="navigate('screen-contact')">Contact Us</div>
+    </div>
+
+    <!-- THE PICTURE AT THE BOTTOM -->
+    <div style="margin-top: auto; width: calc(100% + 40px); margin-left: -20px;">
+        <img src="brilliant4.jpg" alt="Chef Brilliant" style="width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 20px 20px 0 0; display: block;">
+    </div>
+ </div>
+
+    <!-- ================= 3. BOOK A CHEF (SERVICES) ================= -->
+    <div id="screen-book-chef" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-menu')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Book a Chef</div>
+        </div>
+        
+        <h3 style="margin-bottom: 15px; color: var(--deep-pink);">What type of service do you need?</h3>
+        
+        <div class="card-list">
+            <!-- 1. Single Service -->
+            <div class="app-card" onclick="selectService('Single service')">
+                <div class="card-icon"><i class="fas fa-user-chef"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Single service</div>
+                    <div class="card-subtitle">A single chef service for your event</div>
+                </div>
+            </div>
+            <!-- 2. Multiple Service -->
+            <div class="app-card" onclick="selectService('Multiple Service')">
+                <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Multiple Service</div>
+                    <div class="card-subtitle">Ideal for weekend getaways, retreats & multi-day events</div>
+                </div>
+            </div>
+            <!-- 3. Custom Service -->
+            <div class="app-card" onclick="selectService('Custom Service')">
+                <div class="card-icon"><i class="fas fa-star"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Custom Service</div>
+                    <div class="card-subtitle">Tailored menu for custom events (weddings, specific themes)</div>
+                </div>
+            </div>
+            <!-- 4. Weekly Meals -->
+            <div class="app-card" onclick="selectService('Weekly Meals')">
+                <div class="card-icon"><i class="fas fa-calendar-week"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Weekly Meals</div>
+                    <div class="card-subtitle">A chef who prepares your meals every week</div>
+                </div>
+            </div>
+            <!-- 5. Daily Chef -->
+            <div class="app-card" onclick="selectService('Daily Chef')">
+                <div class="card-icon"><i class="fas fa-sun"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Daily Chef</div>
+                    <div class="card-subtitle">A chef who prepares your meals everyday</div>
+                </div>
+            </div>
+            <!-- 6. Order Food -->
+            <div class="app-card" onclick="navigate('screen-order-food')">
+                <div class="card-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="card-text">
+                    <div class="card-title">Order Food (Free Delivery)</div>
+                    <div class="card-subtitle">Order individual meals, platters, or boxes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ <!-- ================= 4. EVENT TYPE (FOR CATERING) ================= -->
+    <div id="screen-event-type" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-book-chef')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Event Type</div>
+        </div>
+        
+        <p style="margin-bottom: 15px; font-weight: bold;">What is the occasion?</p>
+        
+        <div id="event-options">
+            <!-- Javascript will populate this to keep code clean -->
+        </div>
+
+        <button class="btn-primary mt-3" id="btn-continue-event" onclick="goToTables()" disabled>Continue</button>
+    </div>
+
+    <!-- ================= 5. TABLE PACKAGES ================= -->
+    <div id="screen-tables" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-event-type')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Packages</div>
+        </div>
+        
+        <p style="margin-bottom: 15px; font-weight: bold;">Which package do you want?</p>
+
+        <!-- La Niveau Table -->
+        <div class="table-card" data-package="La Niveau Table">
+            <h3>La Niveau Table</h3>
+            <p>2 Mains | 2 Starches | 3 Sides | 2 Desserts</p>
+            <div class="guest-selector">
+                <div class="guest-pill" onclick="calcTablePrice(this, 4000)">6 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 5700)">10 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 9800)">15 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 11000)">20 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 14500)">30 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 21000)">40 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 27000)">50 Guests</div>
+            </div>
+            <div class="price-display">Price: R0.00</div>
+            <button class="btn-primary" onclick="bookTable('La Niveau Table', this)" disabled>Book This Table</button>
+        </div>
+
+        <!-- Exclusivité Table -->
+        <div class="table-card" data-package="Exclusivité Table">
+            <h3>Exclusivité Table</h3>
+            <p>3 Mains | 3 Starches | 4 Sides | 2 Desserts | 1 Cheeseboard Feast</p>
+            <div class="guest-selector">
+                <div class="guest-pill" onclick="calcTablePrice(this, 5500)">6 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 7000)">10 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 11500)">15 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 15500)">20 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 20000)">30 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 26000)">40 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 30500)">50 Guests</div>
+            </div>
+            <div class="price-display">Price: R0.00</div>
+            <button class="btn-primary" onclick="bookTable('Exclusivité Table', this)" disabled>Book This Table</button>
+        </div>
+
+        <!-- Braai Table -->
+        <div class="table-card" data-package="Braai Table">
+            <h3>Braai Table</h3>
+            <p>3 Mains | 3 Starches | 3 Sides | 2 Desserts | 1 Cheeseboard</p>
+            <div class="guest-selector">
+                <div class="guest-pill" onclick="calcTablePrice(this, 6500)">6 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 8000)">10 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 12000)">15 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 16500)">20 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 23500)">30 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 27000)">40 Guests</div>
+                <div class="guest-pill" onclick="calcTablePrice(this, 32000)">50 Guests</div>
+            </div>
+            <div class="price-display">Price: R0.00</div>
+            <button class="btn-primary" onclick="bookTable('Braai Table', this)" disabled>Book This Table</button>
+        </div>
+    </div>
+
+    <!-- ================= 6. BOOKING FORM (LOCATION, DATE, ETC) ================= -->
+    <div id="screen-booking-form" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-tables')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Event Details</div>
+        </div>
+
+        <form id="finalBookingForm" onsubmit="submitFinalForm(event)">
+            <div class="form-group">
+                <label>Province</label>
+                <select class="form-control" id="province" required>
+                    <option value="">Select Province</option>
+                    <option value="Mpumalanga">Mpumalanga</option>
+                    <option value="Gauteng">Gauteng</option>
+                    <option value="North West">North West</option>
+                    <option value="Limpopo">Limpopo</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Event</label>
+                <input type="date" class="form-control" id="eventDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Time of Event</label>
+                <select class="form-control" id="eventTime" required>
+                    <option value="">Select Time</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="All Day">All Above</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Address / Suburb</label>
+                <input type="text" class="form-control" id="eventAddress" placeholder="Enter full address" required>
+            </div>
+
+            <!-- Hidden fields to pass data -->
+            <input type="hidden" id="hiddenService" value="">
+            <input type="hidden" id="hiddenPackage" value="">
+            <input type="hidden" id="hiddenGuests" value="">
+            <input type="hidden" id="hiddenPrice" value="">
+
+            <button type="submit" class="btn-primary mt-3">Submit Booking Request</button>
+        </form>
+    </div>
+
+    <!-- ================= 7. ORDER FOOD SCREEN ================= -->
+    <div id="screen-order-food" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-book-chef')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Order Food</div>
+        </div>
+        <p style="color: var(--hot-pink); font-weight: bold; margin-bottom: 15px;">Free Delivery within Local Area*</p>
+
+        <div class="food-item">
+            <div class="food-info">
+                <h4>Signature Meal Box</h4>
+                <span style="color: var(--gray); font-size: 14px;">R0.00</span>
+            </div>
+            <div class="qty-controls">
+                <button class="qty-btn" onclick="updateCart('meal-box', -1)">-</button>
+                <span id="qty-meal-box">0</span>
+                <button class="qty-btn" onclick="updateCart('meal-box', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <div class="food-info">
+                <h4>Sharing Platter</h4>
+                <span style="color: var(--gray); font-size: 14px;">R0.00</span>
+            </div>
+            <div class="qty-controls">
+                <button class="qty-btn" onclick="updateCart('platter', -1)">-</button>
+                <span id="qty-platter">0</span>
+                <button class="qty-btn" onclick="updateCart('platter', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">R0.00</span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label>Delivery Address / Suburb</label>
+            <input type="text" class="form-control" id="deliveryAddress" placeholder="Enter your address">
+        </div>
+        <p class="note">*Free local delivery on orders over R500. Far distances will incur a fee.</p>
+
+        <button class="btn-primary mt-3" onclick="sendOrderWhatsApp()">Send Order via WhatsApp</button>
+    </div>
+       <!-- ================= 8. CONTACT FORM ================= -->
+    <div id="screen-contact" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="navigate('screen-home')"><i class="fas fa-arrow-left"></i></button>
+            <div class="page-title">Write to Us</div>
+        </div>
+
+        <!-- Replace the action link with your Web3Forms endpoint -->
+        <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE"> <!-- GET THIS FROM WEB3FORMS -->
+            <input type="hidden" name="subject" value="New Message from Cooking With Brilliant Website">
+            <input type="hidden" name="redirect" value="https://cookingwithbrilliant.co.za/thankyou.html">
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Email or Phone Number</label>
+                <input type="text" name="contact_info" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" class="form-control" rows="4" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-primary mt-3">Send Message</button>
+            <p class="text-center mt-3 note">Or email us directly at <br><a href="mailto:catering@cookingwithbrilliant.co.za" style="color:var(--hot-pink);">catering@cookingwithbrilliant.co.za</a></p>
+        </form>
+    </div>
+
+    <!-- ================= 9. SUCCESS SCREEN ================= -->
+    <div id="screen-success" class="screen success-screen">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2 style="color: var(--deep-pink); margin-bottom: 10px;">Thank You!</h2>
+        <p>Your request has been submitted.<br>You will be contacted shortly.</p>
+        <button class="btn-primary mt-3" style="width: 200px;" onclick="navigate('screen-home')">Back to Home</button>
+    </div>
+
+</div>
+
+<script>
+    // --- NAVIGATION ENGINE ---
+    function navigate(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // --- GLOBAL STATE ---
+    let state = {
+        service: '',
+        eventType: '',
+        package: '',
+        guests: 0,
+        price: 0
+    };
+
+    // --- EVENT TYPE SELECTION ---
+    const eventTypes = [
+        "Birthday", "Family gathering", "Friends gathering", 
+        "Christmas / Festive Table", "Anniversary / Date Night", 
+        "Corporate / Work Function", "Other Celebration"
+    ];
+
+    // Populate Event Types dynamically
+    const eventOptionsContainer = document.getElementById('event-options');
+    eventTypes.forEach(type => {
+        const card = document.createElement('div');
+        card.className = 'radio-card';
+        card.innerHTML = `<div class="dot"></div><div>${type}</div>`;
+        card.onclick = () => {
+            document.querySelectorAll('#event-options .radio-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.eventType = type;
+            document.getElementById('btn-continue-event').disabled = false;
+        };
+        eventOptionsContainer.appendChild(card);
+    });
+
+    function selectService(serviceName) {
+        state.service = serviceName;
+        navigate('screen-event-type');
+    }
+
+    function goToTables() {
+        navigate('screen-tables');
+    }
+
+    // --- TABLE PRICING LOGIC ---
+    function calcTablePrice(pillElement, price) {
+        const card = pillElement.closest('.table-card');
+        // Reset siblings
+        card.querySelectorAll('.guest-pill').forEach(p => p.classList.remove('selected'));
+        // Select clicked
+        pillElement.classList.add('selected');
+        
+        // Update price display
+        card.querySelector('.price-display').innerText = `Price: R${price.toFixed(2)}`;
+        
+        // Enable button and store state
+        const btn = card.querySelector('.btn-primary');
+        btn.disabled = false;
+        
+        // Extract guest count text (e.g., "10 Guests" -> 10)
+        const guestText = pillElement.innerText;
+        const guestCount = parseInt(guestText);
+        
+        // Attach data to button for next step
+        btn.onclick = () => bookTable(card.dataset.package, btn, guestCount, price);
+    }
+
+    function bookTable(packageName, btnElement, guests, price) {
+        state.package = packageName;
+        state.guests = guests;
+        state.price = price;
+
+        // Populate hidden fields in the final form
+        document.getElementById('hiddenService').value = state.service;
+        document.getElementById('hiddenPackage').value = state.package;
+        document.getElementById('hiddenGuests').value = state.guests;
+        document.getElementById('hiddenPrice').value = state.price;
+
+        // Update the form title to show what they are booking
+        document.querySelector('#screen-booking-form .page-title').innerText = `Book: ${packageName}`;
+
+        navigate('screen-booking-form');
+    }
+
+    // --- FINAL FORM SUBMISSION ---
+    function submitFinalForm(e) {
+        e.preventDefault();
+        
+        // Simulate submission (in reality, this could be an API call or mailto link)
+        // For GitHub Pages, a simple mailto fallback is safe, or using Web3Forms.
+        console.log("Booking Submitted:", {
+            service: state.service,
+            event: state.eventType,
+            package: state.package,
+            guests: state.guests,
+            price: state.price,
+            province: document.getElementById('province').value,
+            date: document.getElementById('eventDate').value,
+            time: document.getElementById('eventTime').value,
+            address: document.getElementById('eventAddress').value
+        });
+
+        // Show success screen
+        navigate('screen-success');
+    }
+
+    // --- ORDER FOOD CART LOGIC ---
+    let cart = {
+        'meal-box': 0,
+        'platter': 0
+    };
+
+    function updateCart(item, change) {
+        cart[item] += change;
+        if (cart[item] < 0) cart[item] = 0;
+        
+        document.getElementById(`qty-${item}`).innerText = cart[item];
+        
+        // Calculate total (Currently R0.00 as requested)
+        let total = 0; 
+        document.getElementById('cart-total-price').innerText = `R${total.toFixed(2)}`;
+    }
+
+    function sendOrderWhatsApp() {
+        const address = document.getElementById('deliveryAddress').value;
+        if (!address) {
+            alert("Please enter a delivery address.");
+            return;
+        }
+
+        let orderText = `Hello Chef Brilliant, I would like to place an order:%0A%0A`;
+        if (cart['meal-box'] > 0) orderText += `- ${cart['meal-box']}x Signature Meal Box (R0.00)%0A`;
+        if (cart['platter'] > 0) orderText += `- ${cart['platter']}x Sharing Platter (R0.00)%0A`;
+        
+        orderText += `%0ATotal: R0.00%0A%0A`;
+        orderText += `Delivery Address: ${address}`;
+
+        const phoneNumber = "27764330405"; // Her WhatsApp number
+        window.open(`https://wa.me/${phoneNumber}?text=${orderText}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
